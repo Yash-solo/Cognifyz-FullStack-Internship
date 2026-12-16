@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+/* using theme as token variable  */
+@theme{
+  --color-BgSidebar: #cceeff;
+  --color-SidebarText:#336680;
+}
