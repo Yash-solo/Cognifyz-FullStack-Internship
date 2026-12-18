@@ -1,30 +1,55 @@
-import '../App.css'
-import { useState } from 'react';
-import sidebar from "../assets/sidebar.png"
-import ArtPng from "../assets/art.png"
+import "./style.css";
+import { useState } from "react";
+import { FaHome } from "react-icons/fa";
+import { BsFillSignIntersectionFill } from "react-icons/bs";
+import { IoIosContact } from "react-icons/io";
+import { IoMdSettings } from "react-icons/io";
+import { BsLayoutSidebarReverse } from "react-icons/bs";
 const Navbar = () => {
-    const [isSideBar, setSidebar] = useState<boolean>(false);
-    const handleClick = () => {
-        setSidebar(!isSideBar);
-    }
+    const [isNavOpen, setNavOpen] = useState<boolean>();
     return (
         <>
-            <span className="lg:hidden flex" onClick={handleClick}>
-                <img onClick={handleClick} className="object-cover h-5 w-5" src={sidebar} />
-            </span>
-            <div className={`h-screen p-5 fixed ${isSideBar ? "" : "-left-full"} lg:static transition-all border-r border-r-[#a5a5a5] transform duration-150 ease-in-out ${isSideBar ? "w-70" : "w-16"} flex flex-col gap-4 bg-BgSidebar `}>
-                <div className='flex items-center justify-start cursor-e-resize  gap-2'>
-                    <div className='w-8 h- rounded-2xl'>
-                        <img onClick={handleClick} className="object-cover" src={sidebar} />
-                    </div>
-                    {isSideBar ? <span className='text-lg'>Option1</span> : ""}
+            <div className={`md:flex-col transform transition-all duration-150 ease-in-out md:h-screen ${isNavOpen ? "md:w-60" : "md:w-20"} md:justify-start md:gap-4 md:bg-BgSidebar p-3 flex items-center justify-between`}>
+                <BsLayoutSidebarReverse onClick={() => {
+                    setNavOpen(!isNavOpen);
+                }} className="h-5 w-5 cursor-pointer" color="white" />
+                <div className="brannd text-BgSidebar md:text-white">
+                    {isNavOpen ? <h1 className="text-2xl font-semibold font-serif">YourFlow</h1> : <>
+                        <h1 className="text-2xl font-semibold font-serif">Y</h1></>}
                 </div>
-                <div className='flex items-center justify-start cursor-e-resize  gap-2'>
-                    <div className='w-8 h-8 '>
-                        <img onClick={handleClick} className="object-cover" src={ArtPng} />
-                    </div>
-                    {isSideBar ? <span className='text-lg'>Custom Artworks</span> : ""}
+                <div onClick={() => {
+                    setNavOpen(!isNavOpen);
+                }} className="flex md:hidden flex-col gap-1">
+                    <span className={`h-0.5 transform transition-all duration-200 ease-in-out w-6 ${isNavOpen ? "translate-y-2 rotate-45" : ""} bg-BgSidebar`}></span>
+                    <span className={`h-0.5 transform transition-all duration-200 ease-in-out w-6 ${isNavOpen ? "hidden" : ""} bg-BgSidebar`}></span>
+                    <span className={`h-0.5 transform transition-all duration-200 ease-in-out w-6 ${isNavOpen ? "translate-y-0 -rotate-45" : ""} bg-BgSidebar`}></span>
                 </div>
+
+                <ul className="md:flex hidden w-full text-white flex-col text-md gap-2">
+                    <li className="p-2 cursor-pointer flex items-center justify-center text-center bg-SidebarText hover:bg-gray-500 w-full rounded-2xl">
+                        <FaHome className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        {isNavOpen ? <span>Home</span> : <></>}
+                    </li>
+                    <li className="p-2  cursor-pointer flex items-center justify-center text-center bg-SidebarText hover:bg-gray-500 w-full rounded-2xl">
+                        <BsFillSignIntersectionFill className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        {isNavOpen ? <span>Section2</span> : ""}
+                    </li>
+                    <li className="p-2  cursor-pointer flex items-center justify-center text-center bg-SidebarText hover:bg-gray-500 w-full rounded-2xl">
+                        < IoIosContact className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        {isNavOpen ? <span>Contact</span> : ""}
+                    </li>
+                    <li className="p-2  cursor-pointer flex items-center justify-center text-center bg-SidebarText hover:bg-gray-500 w-full rounded-2xl">
+                        <IoMdSettings className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        {isNavOpen ? <span>Settings</span> : ""}
+                    </li>
+                </ul>
+            </div>
+            {/* Mobile Device */}
+            <div className={`flex md:hidden flex-col transform transition-all duration-150 ease-in-out w-full absolute top-15 ${isNavOpen ? "left-0" : "-left-full"} gap-2 p-2 bg-BgSidebar text-white`}>
+                <h1 className="p-3 cursor-pointer hover:bg-SidebarText rounded-xl transform transition-all duration-100">Home</h1>
+                <h1 className="p-3 cursor-pointer hover:bg-SidebarText rounded-xl transform transition-all duration-100">Sec2</h1>
+                <h1 className="p-3 cursor-pointer hover:bg-SidebarText rounded-xl transform transition-all duration-100">Contact</h1>
+                <h1 className="p-3 cursor-pointer hover:bg-SidebarText rounded-xl transform transition-all duration-100">Settings</h1>
             </div>
         </>
     )

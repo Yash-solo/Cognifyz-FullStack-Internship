@@ -1,7 +1,9 @@
 @import 'tailwindcss';
+@import 'flowbite-react/plugin/tailwindcss';
+@source '../.flowbite-react/class-list.json';
 
 /* using theme as token variable  */
 @theme{
-  --color-BgSidebar: #cceeff;
+  --color-BgSidebar: #161616;
   --color-SidebarText:#336680;
 }

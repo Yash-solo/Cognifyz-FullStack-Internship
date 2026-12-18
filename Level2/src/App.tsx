@@ -5,9 +5,9 @@ function App() {
 
   return (
     <>
-      <div className='w-full h-full flex '>
+      <div className='w-full h-full flex md:flex-row flex-col'>
         <Navbar />
-        <h1 className='w-full p-5 bg-white'>Hello</h1>
+        <h1>Hello</h1>
       </div>
     </>
   )
