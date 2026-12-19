@@ -1,6 +1,21 @@
 import HomeCoffee from "/src/assets/undraw_morning-news_h9nz.svg"
+import { AreaChart, Area, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Button, Badge } from "flowbite-react"
 import { useState } from "react";
+const data = [
+    {
+        month: "Jul",
+        sales: 2000,
+    },
+    {
+        month: "Aug",
+        sales: 1000,
+    },
+    {
+        month: "Sep",
+        sales: 4000,
+    }
+]
 const Home = () => {
     const [count, setCount] = useState<number>(0);
     return (
@@ -22,12 +37,37 @@ const Home = () => {
                     </div>
                     <img className="w-100 h-90 z-1000" src={HomeCoffee} alt="" />
                 </div>
-                <div className="h-30 absolute bottom-60 lg:bottom-60 w-full">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#710014" fill-opacity="1" d="M0,288L40,245.3C80,203,160,117,240,90.7C320,64,400,96,480,101.3C560,107,640,85,720,106.7C800,128,880,192,960,181.3C1040,171,1120,85,1200,53.3C1280,21,1360,43,1400,53.3L1440,64L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
+                <hr className="h-0.5 w-full bg-[#ddd] border border-[#ddd]" />
+                <h1 className="p-2 text-xl font-semibold">Coffee Revenue in last 3 months</h1>
+                <div className="grid grid-cols-3 gap-2 p-2">
+                    <div className=" h-50 w-80  rounded-2xl">
+                        <ResponsiveContainer height="100%" width="100%">
+                            <AreaChart data={data}>
+                                <XAxis dataKey={"month"} />
+                                <YAxis />
+                                <Area dataKey={"sales"} type="monotone" fill={"#710014"} stroke="#161616" />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                    </div>
+                    <div className=" h-50 w-80  rounded-2xl">
+                        <ResponsiveContainer height="100%" width="100%">
+                            <AreaChart data={data}>
+                                <XAxis dataKey={"month"} />
+                                <YAxis />
+                                <Area dataKey={"sales"} type="monotone" fill={"#710014"} stroke="#161616" />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                    </div>
+                    <div className=" h-50 w-80  rounded-2xl">
+                        <ResponsiveContainer height="100%" width="100%">
+                            <AreaChart data={data}>
+                                <XAxis dataKey={"month"} />
+                                <YAxis />
+                                <Area dataKey={"sales"} type="monotone" fill={"#710014"} stroke="#161616" />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                    </div>
                 </div>
-            </div>
-            <div>
-
             </div>
         </>
 
