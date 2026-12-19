@@ -1,13 +1,17 @@
 import './App.css'
+import { BrowserRouter } from 'react-router-dom'
 import Navbar from './Componants/Navbar'
+import Routing from './Routes/Routing'
 
 function App() {
 
   return (
     <>
       <div className='w-full h-full flex md:flex-row flex-col'>
-        <Navbar />
-        <h1>Hello</h1>
+        <BrowserRouter>
+          <Navbar />
+          <Routing />
+        </BrowserRouter>
       </div>
     </>
   )

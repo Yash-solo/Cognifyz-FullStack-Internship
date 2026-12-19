@@ -5,5 +5,6 @@
 /* using theme as token variable  */
 @theme{
   --color-BgSidebar: #161616;
-  --color-SidebarText:#336680;
+  --color-SidebarText:#f2f1ed;
+  --color-SideBarTextBg:#710014;
 }
