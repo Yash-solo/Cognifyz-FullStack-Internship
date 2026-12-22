@@ -6,9 +6,9 @@ import { IoIosContact } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
 import { BsLayoutSidebarReverse } from "react-icons/bs";
 import { Link } from "react-router-dom";
-
+import { FiCoffee } from "react-icons/fi";
 const Navbar = () => {
-    const [isNavOpen, setNavOpen] = useState<boolean>();
+    const [isNavOpen, setNavOpen] = useState<boolean>(true);
     return (
         <>
             <div className={`md:flex-col transform transition-all duration-150 ease-in-out md:h-screen ${isNavOpen ? "md:w-60" : "md:w-20"} md:justify-start md:gap-4 md:bg-BgSidebar p-3 flex items-center justify-between`}>
@@ -16,8 +16,7 @@ const Navbar = () => {
                     setNavOpen(!isNavOpen);
                 }} className="h-5 w-5 cursor-pointer" color="white" />
                 <div className="brannd text-BgSidebar md:text-SidebarText">
-                    {isNavOpen ? <h1 className="text-2xl font-semibold font-serif">Coffee Cape</h1> : <>
-                        <h1 className="text-2xl font-semibold font-serif">CC</h1></>}
+                    <h1 className="text-2xl flex items-center font-semibold gap-1  font-['Sevillana',cursive]"><FiCoffee />{isNavOpen ? "Coffee Cape" : ""}</h1>
                 </div>
                 <div onClick={() => {
                     setNavOpen(!isNavOpen);
@@ -27,7 +26,7 @@ const Navbar = () => {
                     <span className={`h-0.5 transform transition-all duration-200 ease-in-out w-6 ${isNavOpen ? "translate-y-0 -rotate-45" : ""} bg-BgSidebar`}></span>
                 </div>
 
-                <ul className="md:flex hidden w-full text-SidebarText flex-col text-md gap-2">
+                <ul className="md:flex hidden w-full  font-['Sevillana',cursive] text-2xl text-SidebarText flex-col text-md gap-2">
                     <Link to="/"><li className="p-2 cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg hover:bg-[#af1d1d6d] w-full rounded-2xl">
                         <FaHome className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
                         {isNavOpen ? <span>Home</span> : <></>}
