@@ -8,7 +8,7 @@ const Routing = () => {
     return (
         <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/Section2" element={<Section2 />} />
+            <Route path="/Menu" element={<Section2 />} />
             <Route path="/Contact" element={<Contact />} />
             <Route path="/Settings" element={<Settings />} />
         </Routes>

@@ -110,24 +110,28 @@ const Section2 = () => {
     return (
         <>
             <div className="p-3 h-screen w-full bg-[linear-gradient(to_right,#FFFDF9,#F7EBE1)] overflow-y-auto">
-                <h1 className="text-4xl font-semibold font-['serif']">Menu</h1>
+                <h1 className="text-4xl text-[#343434] font-semibold font-['Sevillana',cursive] ">Menu</h1>
                 {/* Coffee related */}
-                <h1 className="text-2xl mt-10 font-semibold font-['serif']">Coffee</h1>
+
+                <h1 className="text-2xl bg-BgSidebar text-SidebarText md:px-10 rounded-lg px-5 lg:px-10 mt-10 font-semibold font-['serif']">Coffee</h1>
                 <div className="grid mt-5 shrink-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
                     {renderCoffeCard}
                 </div>
+                <hr className="h-0.5 mt-5 w-full bg-[#b4b4b4] border border-[#b4b4b4] " />
 
                 {/* Non coffee related */}
-                <h1 className="text-2xl mt-10 font-semibold  font-['serif']">Non-Coffee</h1>
+                <h1 className="text-2xl bg-BgSidebar text-SidebarText md:px-10 rounded-lg px-5 lg:px-10 mt-10 font-semibold font-['serif']">Non-Coffee</h1>
                 <div className="grid mt-5 shrink-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
                     {renderNonCoffeeCard}
                 </div>
+                <hr className="h-0.5 mt-5 w-full bg-[#b4b4b4] border border-[#b4b4b4] " />
 
                 {/*Pastries*/}
-                <h1 className="text-2xl mt-10  font-semibold font-['serif']">Pastries</h1>
+                <h1 className="text-2xl bg-BgSidebar text-SidebarText md:px-10 rounded-lg px-5 lg:px-10 mt-10 font-semibold font-['serif']">Pastries</h1>
                 <div className="grid mt-5 shrink-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
                     {renderPastries}
                 </div>
+
             </div>
         </>
     )

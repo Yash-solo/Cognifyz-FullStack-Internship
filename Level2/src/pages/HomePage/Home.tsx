@@ -134,13 +134,13 @@ const Home = () => {
                             <Badge color="white" className="rounded-2xl bg-[#ddd] text-black">{count}</Badge>
                         </Button>
                     </div>
-                    <img className="w-100 h-90 z-1000" src={HomeCoffee} alt="homecoffee" />
+                    <img className="h-40 lg:h-60 z-1000" src={HomeCoffee} alt="homecoffee" />
                 </div>
                 <hr className="h-0.5 w-full bg-[#ddd] border border-[#ddd]" />
                 <h1 className="p-2 text-2xl  font-['Sevillana',cursive] ">Cafe's running improvments in last months</h1>
                 <div className="flex flex-col md:grid lg:grid-cols-3 lg:gap-2 md:grid-cols-2 md:gap-1 gap-2 items-center justify-center">
 
-                    <div className="w-full h-auto p-3 px-10">
+                    <div className="w-full h-auto p-3 md:px-2 px-10">
                         <LineChart className="h-60 w-full" responsive data={data}>
                             <Line dataKey={"sales"} />
 
@@ -152,7 +152,7 @@ const Home = () => {
                             <YAxis<number> />
                         </LineChart>
                     </div>
-                    <div className="w-full h-auto p-3 px-10">
+                    <div className="w-full h-auto p-3 md:px-2 px-10">
                         <BarChart responsive className="h-50 w-full" data={data2}>
                             <XAxis dataKey={"month"} />
                             <YAxis dataKey={"Revenue"} />
@@ -163,7 +163,7 @@ const Home = () => {
                             <Bar fill={"#210903"} dataKey={"Revenue"} />
                         </BarChart>
                     </div>
-                    <div className="w-full h-auto p-3 px-10">
+                    <div className="w-full h-auto p-3 md:px-2 px-10">
                         <AreaChart className="w-full h-60" margin={{ top: 10, right: 20, left: 0, bottom: 0 }} responsive data={data3}>
                             <XAxis dataKey={"month"} />
                             <YAxis dataKey={"Orders"} />
@@ -207,7 +207,7 @@ const Home = () => {
                     </div>
                 </div>
                 <h1 className="px-5 py-3 text-3xl font-['Sevillana',cursive]">How Customer believe on us</h1>
-                <div className="flex p-2 [&::-webkit-scrollbar]:hidden overflow-x-auto gap-2 items-center justify-start">
+                <div className="flex p-2 [&::-webkit-scrollbar]:hidden md:px-8 overflow-x-auto gap-2 items-center justify-start">
                     <div className="shrink-0 p-2 max-w-65 rounded-3xl bg-linear-to-r from-red-800 to-red-600">
                         <div className="p-2 bg-white rounded-3xl">
                             <img className="h-10 w-10 bg-gray-500 rounded-[50%]" src="/src/assets/spidyDp.jpg" alt="" />

@@ -11,10 +11,10 @@ const Navbar = () => {
     const [isNavOpen, setNavOpen] = useState<boolean>(false);
     return (
         <>
-            <div className={`md:flex-col transform transition-all duration-150 ease-in-out md:h-screen ${isNavOpen ? "md:w-60" : "md:w-20"} md:justify-start md:gap-4 md:bg-BgSidebar p-3 flex items-center justify-between`}>
+            <div className={`md:flex-col transform py-5 transition-all duration-150 ease-in-out md:h-screen ${isNavOpen ? "md:w-60" : "md:w-20"} md:justify-start md:gap-4 md:bg-BgSidebar p-3 flex items-center justify-between`}>
                 <BsLayoutSidebarReverse onClick={() => {
                     setNavOpen(!isNavOpen);
-                }} className="h-5 w-5 cursor-pointer" color="white" />
+                }} className="h-5 w-5 cursor-pointer hidden md:flex" color="white" />
                 <div className="brannd text-BgSidebar md:text-SidebarText">
                     <h1 className="text-2xl flex items-center font-semibold gap-1  font-['Sevillana',cursive]"><FiCoffee />{isNavOpen ? "Coffee Cape" : ""}</h1>
                 </div>
@@ -32,9 +32,9 @@ const Navbar = () => {
                         {isNavOpen ? <span>Home</span> : <></>}
 
                     </li></Link>
-                    <Link to="/Section2"><li className="p-2  cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg hover:bg-[#af1d1d6d] w-full rounded-2xl">
+                    <Link to="/Menu"><li className="p-2  cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg hover:bg-[#af1d1d6d] w-full rounded-2xl">
                         <BsFillSignIntersectionFill className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
-                        {isNavOpen ? <span>Section2</span> : ""}
+                        {isNavOpen ? <span>Menu</span> : ""}
                     </li></Link>
                     <Link to="/Contact"><li className="p-2  cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg hover:bg-[#af1d1d6d] w-full rounded-2xl">
                         < IoIosContact className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
@@ -49,7 +49,7 @@ const Navbar = () => {
             {/* Mobile Device */}
             <div className={`flex md:hidden z-1001 flex-col transform transition-all duration-150 ease-in-out w-full absolute top-15 ${isNavOpen ? "left-0" : "-left-full"} gap-2 p-2 bg-BgSidebar text-SidebarText`}>
                 <h1 className="p-3 cursor-pointer hover:bg-SideBarTextBg rounded-xl transform transition-all duration-100"><Link to="/">Home</Link></h1>
-                <h1 className="p-3 cursor-pointer hover:bg-SideBarTextBg rounded-xl transform transition-all duration-100"><Link to="/Section2">Section2</Link></h1>
+                <h1 className="p-3 cursor-pointer hover:bg-SideBarTextBg rounded-xl transform transition-all duration-100"><Link to="/Menu">Menu</Link></h1>
                 <h1 className="p-3 cursor-pointer hover:bg-SideBarTextBg rounded-xl transform transition-all duration-100"><Link to="/Contact">Contact</Link></h1>
                 <h1 className="p-3 cursor-pointer hover:bg-SideBarTextBg rounded-xl transform transition-all duration-100"><Link to="/Settings">Settings</Link></h1>
             </div>
