@@ -1,39 +1,135 @@
 import CoffeeCard from "./CoffeeCard"
-
+import { nanoid } from 'nanoid'
 const CoffeProduct = [
+    {
+        Picture: "/src/assets/coldbrew.jpg",
+        ProductName: "Cold Brew",
+        price: 4.5,
+
+    },
+    {
+        Picture: "/src/assets/icedMocha.jpg",
+        ProductName: "Iced Mocha",
+        price: 5.50,
+    },
+    {
+        Picture: "/src/assets/americano coffee.jpg",
+        ProductName: "Americano Coffee",
+        price: 3.00,
+    },
+    {
+        Picture: "/src/assets/espresso Coffee.jpg",
+        ProductName: "Espresso Coffee",
+        price: 2.50,
+    },
     {
         Picture: "/src/assets/Coffee.jpg",
         ProductName: "Flat White",
-        price: 19,
+        price: 3,
     },
     {
         Picture: "/src/assets/images.jpg",
         ProductName: "Flat White",
-        price: 10,
+        price: 3.5,
     },
     {
         Picture: "/src/assets/southIndianFilterCofee.jpg",
-        ProductName: "Cold Coffee",
-        price: 29,
+        ProductName: "South Indian Filter",
+        price: 2.50,
     },
     {
         Picture: "/src/assets/coldCoffee.jpg",
-        ProductName: "Cold Coffee",
-        price: 29,
+        ProductName: "Iced Latte",
+        price: 5.00,
     },
 ]
 
+const NonCoffeeProd = [
+    {
+        Picture: "/src/assets/hotChocolate.jpg",
+        ProductName: "Hot Chocolate",
+        price: 3.75,
+    },
+    {
+        Picture: "/src/assets/matchaLatte.jpg",
+        ProductName: "Matcha Latte",
+        price: 5.00,
+    },
+    {
+        Picture: "/src/assets/thaiTea.jpg",
+        ProductName: "Thai Tea",
+        price: 4.50,
+    },
+    {
+        Picture: "/src/assets/chailatte.jpg",
+        ProductName: "Chai Latte",
+        price: 4.50,
+    },
+    {
+        Picture: "/src/assets/herbal tea.jpg",
+        ProductName: "Herbal Tea",
+        price: 2.50,
+    },
+
+]
+
+const Pastries = [
+    {
+        Picture: "/src/assets/ButterCroissant.jpg",
+        ProductName: "Butter Croissant",
+        price: 3.25,
+    },
+    {
+        Picture: "/src/assets/almondCroissant.jpg",
+        ProductName: "Almond Croissant",
+        price: 4.00,
+    },
+    {
+        Picture: "/src/assets/almonddanish.jpg",
+        ProductName: "Almond Danish",
+        price: 4.25,
+    },
+    {
+        Picture: "/src/assets/cinnamon rolls.jpg",
+        ProductName: "Cinnamon Rolls",
+        price: 4.25,
+    }
+]
 const Section2 = () => {
     const renderCoffeCard = CoffeProduct.map((coffee) => {
-        return <CoffeeCard Picture={coffee.Picture} ProductName={coffee.ProductName} price={coffee.price} />
+        return <CoffeeCard key={nanoid()} Picture={coffee.Picture} ProductName={coffee.ProductName} price={coffee.price} />
+    })
+
+    const renderNonCoffeeCard = NonCoffeeProd.map((nonCoffee) => {
+        return <CoffeeCard key={nanoid()} Picture={nonCoffee.Picture} ProductName={nonCoffee.ProductName} price={nonCoffee.price} />
+    })
+
+    const renderPastries = Pastries.map((pastry) => {
+        return <CoffeeCard key={nanoid()} Picture={pastry.Picture} ProductName={pastry.ProductName} price={pastry.price} />
     })
     return (
-        <div className="p-3 h-screen w-full bg-[linear-gradient(to_right,#FFFDF9,#F7EBE1)] overflow-y-auto">
-            <h1 className="text-3xl font-['serif']">Price of Coffee</h1>
-            <div className="grid mt-5 shrink-0 grid-cols-3 md:grid-cols-5 gap-2">
-                {renderCoffeCard}
+        <>
+            <div className="p-3 h-screen w-full bg-[linear-gradient(to_right,#FFFDF9,#F7EBE1)] overflow-y-auto">
+                <h1 className="text-4xl font-semibold font-['serif']">Menu</h1>
+                {/* Coffee related */}
+                <h1 className="text-2xl mt-10 font-semibold font-['serif']">Coffee</h1>
+                <div className="grid mt-5 shrink-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+                    {renderCoffeCard}
+                </div>
+
+                {/* Non coffee related */}
+                <h1 className="text-2xl mt-10 font-semibold  font-['serif']">Non-Coffee</h1>
+                <div className="grid mt-5 shrink-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+                    {renderNonCoffeeCard}
+                </div>
+
+                {/*Pastries*/}
+                <h1 className="text-2xl mt-10  font-semibold font-['serif']">Pastries</h1>
+                <div className="grid mt-5 shrink-0 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+                    {renderPastries}
+                </div>
             </div>
-        </div>
+        </>
     )
 }
 

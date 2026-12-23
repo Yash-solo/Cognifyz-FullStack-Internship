@@ -1,5 +1,5 @@
 import HomeCoffee from "/src/assets/undraw_morning-news_h9nz.svg";
-import { AreaChart, PieChart, Pie, BarChart, Bar, Area, ResponsiveContainer, XAxis, Tooltip, Line, YAxis, CartesianGrid } from "recharts";
+import { AreaChart, Area, BarChart, Bar, LineChart, Line, XAxis, YAxis, Legend, Tooltip, CartesianGrid } from "recharts";
 import { Button, Badge } from "flowbite-react";
 import { useState } from "react";
 import { FiCoffee } from "react-icons/fi";
@@ -8,51 +8,112 @@ const data = [
     {
         month: "Jul",
         sales: 1500,
+        profit: 5000,
     },
     {
         month: "Aug",
         sales: 1000,
+        profit: 3000,
     },
     {
         month: "Sep",
         sales: 4000,
+        profit: 9000,
+
     },
     {
         month: "Oct",
         sales: 2000,
+        profit: 4000,
+
     },
     {
         month: "Nov",
         sales: 1000,
+        profit: 2000,
+
     },
     {
         month: "Dec",
-        sales: 1000,
+        profit: 2000,
+        sales: 4000,
     }
 ]
 const data2 = [
     {
-        "month": "Dec",
-        sales: 2000,
+        month: "Jul",
+        Revenue: 15000,
+        profit: 5000,
+        fill: "#a3a3a3"
     },
     {
-        "month": "Jan",
-        sales: 2000,
+        month: "Aug",
+        Revenue: 10000,
+        profit: 5000,
+        fill: "#a36c6c",
     },
     {
-        "month": "Feb",
-        sales: 2300,
+        month: "Sep",
+        Revenue: 40000,
+        profit: 12000,
+
     },
     {
-        "month": "Mar",
-        sales: 300,
+        month: "Oct",
+        Revenue: 20000,
+        profit: 6000,
+
     },
     {
-        "month": "Apr",
-        sales: 10000,
+        month: "Nov",
+        Revenue: 10000,
+        profit: 3000,
+
+    },
+    {
+        month: "Dec",
+        Revenue: 20000,
+        profit: 14000,
+        fill: "#f55353"
     }
 ]
-
+const data3 = [
+    {
+        month: "Jul",
+        customers: 283,
+        Orders: 500,
+    },
+    {
+        month: "Aug",
+        customers: 300,
+        Orders: 550,
+    },
+    {
+        month: "Sep",
+        customers: 150,
+        Orders: 500,
+    },
+    {
+        month: "Oct",
+        customers: 252,
+        Orders: 400,
+    },
+    {
+        month: "Sep",
+        customers: 183,
+        Orders: 520,
+    },
+    {
+        month: "Nov",
+        customers: 223,
+        Orders: 490,
+    },
+    {
+        month: "Dec",
+        customers: 383,
+        Orders: 331,
+    }
+]
 
 const Home = () => {
     const [count, setCount] = useState<number>(0);
@@ -77,39 +138,46 @@ const Home = () => {
                 </div>
                 <hr className="h-0.5 w-full bg-[#ddd] border border-[#ddd]" />
                 <h1 className="p-2 text-2xl  font-['Sevillana',cursive] ">Cafe's running improvments in last months</h1>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 p-2">
-                    <div className=" h-50 w-80  rounded-2xl">
-                        <ResponsiveContainer height="100%" width="100%">
-                            <AreaChart data={data}>
-                                <CartesianGrid />
-                                <Line dataKey={"sales"} type={"monotone"} />
-                                <XAxis dataKey={"month"} />
-                                <YAxis />
-                                <Tooltip />
-                                <Area dataKey={"sales"} type="monotone" fill={"none"} stroke="none" />
-                            </AreaChart>
-                        </ResponsiveContainer>
+                <div className="flex flex-col md:grid lg:grid-cols-3 lg:gap-2 md:grid-cols-2 md:gap-1 gap-2 items-center justify-center">
+
+                    <div className="w-full h-auto p-3 px-10">
+                        <LineChart className="h-60 w-full" responsive data={data}>
+                            <Line dataKey={"sales"} />
+
+                            <Line stroke={"#710014"} dataKey={"profit"} />
+                            <CartesianGrid />
+                            <XAxis<string> dataKey={"month"} />
+                            <Tooltip />
+                            <Legend />
+                            <YAxis<number> />
+                        </LineChart>
                     </div>
-                    <div className="h-50 w-80 bg-white">
-                        <ResponsiveContainer height="100%" width="100%">
-                            <BarChart data={data2}>
-                                <CartesianGrid />
-                                <Line dataKey="sales" />
-                                <XAxis dataKey={"month"} />
-                                <YAxis />
-                                <Tooltip />
-                                <Bar dataKey={"sales"} type="monotone" fill={"#710014"} stroke={"#ddd"} />
-                            </BarChart>
-                        </ResponsiveContainer>
+                    <div className="w-full h-auto p-3 px-10">
+                        <BarChart responsive className="h-50 w-full" data={data2}>
+                            <XAxis dataKey={"month"} />
+                            <YAxis dataKey={"Revenue"} />
+                            <CartesianGrid />
+                            <Tooltip />
+                            <Legend />
+                            <Bar fill={"#710014"} dataKey={"profit"} />
+                            <Bar fill={"#210903"} dataKey={"Revenue"} />
+                        </BarChart>
                     </div>
-                    <div className="h-50 w-80 bg-white">
-                        <ResponsiveContainer height="100%" width="100%">
-                            <PieChart data={data2}>
-                                <Pie dataKey={"sales"} label type="monotone" fill={"#710019"} stroke={"#ddd"} />
-                            </PieChart>
-                        </ResponsiveContainer>
+                    <div className="w-full h-auto p-3 px-10">
+                        <AreaChart className="w-full h-60" margin={{ top: 10, right: 20, left: 0, bottom: 0 }} responsive data={data3}>
+                            <XAxis dataKey={"month"} />
+                            <YAxis dataKey={"Orders"} />
+                            <Tooltip />
+                            <CartesianGrid />
+                            <Area fill={"#ff0505"} dataKey={"Orders"} />
+                            <Area fill={"#710014"} dataKey={"customers"} />
+                            <Legend />
+                        </AreaChart>
                     </div>
                 </div>
+
+
+
                 <h1 className="px-5 py-5 text-3xl  font-['Sevillana',cursive]">Another Best Cafe results near you</h1>
                 <div className="flex py-5 [&::-webkit-scrollbar]:hidden p-2 overflow-x-auto md:flex-row gap-5 items-center justify-start px-10">
                     <div className="h-55 shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">

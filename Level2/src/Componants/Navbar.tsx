@@ -8,7 +8,7 @@ import { BsLayoutSidebarReverse } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import { FiCoffee } from "react-icons/fi";
 const Navbar = () => {
-    const [isNavOpen, setNavOpen] = useState<boolean>(true);
+    const [isNavOpen, setNavOpen] = useState<boolean>(false);
     return (
         <>
             <div className={`md:flex-col transform transition-all duration-150 ease-in-out md:h-screen ${isNavOpen ? "md:w-60" : "md:w-20"} md:justify-start md:gap-4 md:bg-BgSidebar p-3 flex items-center justify-between`}>
