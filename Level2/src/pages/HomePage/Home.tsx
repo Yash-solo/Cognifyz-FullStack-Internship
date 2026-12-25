@@ -1,9 +1,12 @@
 import HomeCoffee from "/src/assets/undraw_morning-news_h9nz.svg";
 import { AreaChart, Area, BarChart, Bar, LineChart, Line, XAxis, YAxis, Legend, Tooltip, CartesianGrid } from "recharts";
 import { Button, Badge } from "flowbite-react";
+import { FaChevronCircleRight } from "react-icons/fa";
+import { FaChevronCircleLeft } from "react-icons/fa";
+
 import { useState } from "react";
 import { FiCoffee } from "react-icons/fi";
-
+import { useRef } from "react";
 const data = [
     {
         month: "Jul",
@@ -117,7 +120,30 @@ const data3 = [
 
 const Home = () => {
     const [count, setCount] = useState<number>(0);
+    const ref = useRef<HTMLDivElement | null>(null);
 
+    const [currentScroll, setScroll] = useState<number>(0);
+    function scrollEvent(num: number) {
+        if (ref.current) {
+            ref.current.scrollBy({
+                left: num,
+                behavior: "smooth"
+            })
+        }
+    }
+    const handleLeftScroll = () => {
+        const newNum = currentScroll - 100;
+        setScroll(newNum)
+        scrollEvent(-100);
+    }
+
+
+    const handleRightScroll = () => {
+
+        const newNum = currentScroll + 100;
+        setScroll(newNum);
+        scrollEvent(100);
+    }
     return (
         <>
             <div className="relative  bg-white dark:bg-bg-dark-big  h-screen w-full dark:text-bg-light overflow-y-auto [&::-webkit-scrollbar]:hidden">
@@ -179,31 +205,44 @@ const Home = () => {
 
 
                 <h1 className="px-5 py-5 text-3xl  font-['Sevillana',cursive]">Another Best Cafe results near you</h1>
-                <div className="flex  py-5 [&::-webkit-scrollbar]:hidden p-2 overflow-x-auto md:flex-row gap-5 items-center justify-start px-10">
-                    <div className="h-55  shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border dark:bg-bg-dark-big border-[#ddd] shadow-[0px_0px_10px_#ddd]">
-                        <img className="w-full object-fit rounded-2xl" src="/src/assets/cafe1.jpg" alt="" />
-                        <h1 className="text-xl pt-2 font-semibold">Cafe1</h1>
-                        <p>Address of Cafe 1</p>
-                    </div>
-                    <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
-                        <img className="w-full object-fit rounded-2xl" src="/src/assets/LaroseeCafe.jpg" alt="" />
-                        <h1 className="text-xl pt-2 font-semibold">Cafe2</h1>
-                        <p>Address of Cafe 2</p>
-                    </div>
-                    <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
-                        <img className="w-full max-h-35 object-cover rounded-2xl" src="/src/assets/cafe3.jpg" alt="" />
-                        <h1 className="text-xl pt-2 font-semibold">Cafe3</h1>
-                        <p>Address of Cafe 3</p>
-                    </div>
-                    <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
-                        <img className="w-full max-h-35 object-cover rounded-2xl" src="/src/assets/cafe4.jpg" alt="" />
-                        <h1 className="text-xl pt-2 font-semibold">Cafe4</h1>
-                        <p>Address of Cafe 4</p>
-                    </div>
-                    <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
-                        <img className="w-full max-h-35 object-cover rounded-2xl" src="/src/assets/cafe5.jpg" alt="" />
-                        <h1 className="text-xl pt-2 font-semibold">Cafe5</h1>
-                        <p>Address of Cafe 5</p>
+                <div className="relative">
+                    <div ref={ref} className=" flex py-5 [&::-webkit-scrollbar]:hidden p-2 overflow-x-auto md:flex-row gap-5 items-center justify-start px-10">
+                        <div onClick={handleLeftScroll} className={`absolute  left-0 bg-bg-light  text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
+                            <FaChevronCircleLeft className="h-full w-full" />
+                        </div>
+                        <div onClick={handleRightScroll} className={`absolute right-0 bg-bg-light text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
+                            <FaChevronCircleRight className="h-full w-full" />
+                        </div>
+                        <div className="h-55  shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border dark:bg-bg-dark-big border-[#ddd] shadow-[0px_0px_10px_#ddd]">
+                            <img className="w-full object-fit rounded-2xl" src="/src/assets/cafe1.jpg" alt="" />
+                            <h1 className="text-xl pt-2 font-semibold">Cafe1</h1>
+                            <p>Address of Cafe 1</p>
+                        </div>
+                        <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
+                            <img className="w-full object-fit rounded-2xl" src="/src/assets/LaroseeCafe.jpg" alt="" />
+                            <h1 className="text-xl pt-2 font-semibold">Cafe2</h1>
+                            <p>Address of Cafe 2</p>
+                        </div>
+                        <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
+                            <img className="w-full object-fit rounded-2xl" src="/src/assets/LaroseeCafe.jpg" alt="" />
+                            <h1 className="text-xl pt-2 font-semibold">Cafe2</h1>
+                            <p>Address of Cafe 2</p>
+                        </div>
+                        <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
+                            <img className="w-full max-h-35 object-cover rounded-2xl" src="/src/assets/cafe3.jpg" alt="" />
+                            <h1 className="text-xl pt-2 font-semibold">Cafe3</h1>
+                            <p>Address of Cafe 3</p>
+                        </div>
+                        <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
+                            <img className="w-full max-h-35 object-cover rounded-2xl" src="/src/assets/cafe4.jpg" alt="" />
+                            <h1 className="text-xl pt-2 font-semibold">Cafe4</h1>
+                            <p>Address of Cafe 4</p>
+                        </div>
+                        <div className="h-55 dark:bg-bg-dark-big shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border border-[#ddd] shadow-[0px_0px_10px_#ddd]">
+                            <img className="w-full max-h-35 object-cover rounded-2xl" src="/src/assets/cafe5.jpg" alt="" />
+                            <h1 className="text-xl pt-2 font-semibold">Cafe5</h1>
+                            <p>Address of Cafe 5</p>
+                        </div>
                     </div>
                 </div>
                 <h1 className="px-5 py-3 text-3xl font-['Sevillana',cursive]">How Customer believe on us</h1>
