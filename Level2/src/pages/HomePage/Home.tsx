@@ -121,9 +121,9 @@ const data3 = [
 const Home = () => {
     const [count, setCount] = useState<number>(0);
     const ref = useRef<HTMLDivElement | null>(null);
+    const ref2 = useRef<HTMLDivElement | null>(null);
 
-    const [currentScroll, setScroll] = useState<number>(0);
-    function scrollEvent(num: number) {
+    function scrollEvent(ref: React.RefObject<HTMLDivElement | null>, num: number) {
         if (ref.current) {
             ref.current.scrollBy({
                 left: num,
@@ -131,19 +131,17 @@ const Home = () => {
             })
         }
     }
-    const handleLeftScroll = () => {
-        const newNum = currentScroll - 100;
-        setScroll(newNum)
-        scrollEvent(-100);
+
+    const handleLeftScroll = (ref: React.RefObject<HTMLDivElement | null>) => {
+        scrollEvent(ref, -100);
     }
 
 
-    const handleRightScroll = () => {
-
-        const newNum = currentScroll + 100;
-        setScroll(newNum);
-        scrollEvent(100);
+    const handleRightScroll = (ref: React.RefObject<HTMLDivElement | null>) => {
+        scrollEvent(ref, 100);
     }
+
+
     return (
         <>
             <div className="relative  bg-white dark:bg-bg-dark-big  h-screen w-full dark:text-bg-light overflow-y-auto [&::-webkit-scrollbar]:hidden">
@@ -207,10 +205,10 @@ const Home = () => {
                 <h1 className="px-5 py-5 text-3xl  font-['Sevillana',cursive]">Another Best Cafe results near you</h1>
                 <div className="relative">
                     <div ref={ref} className=" flex py-5 [&::-webkit-scrollbar]:hidden p-2 overflow-x-auto md:flex-row gap-5 items-center justify-start px-10">
-                        <div onClick={handleLeftScroll} className={`absolute  left-0 bg-bg-light  text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
+                        <div onClick={() => handleLeftScroll(ref)} className={`hidden lg:flex absolute  left-0 bg-bg-light  text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
                             <FaChevronCircleLeft className="h-full w-full" />
                         </div>
-                        <div onClick={handleRightScroll} className={`absolute right-0 bg-bg-light text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
+                        <div onClick={() => handleRightScroll(ref)} className={`hidden lg:flex absolute right-0 bg-bg-light text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
                             <FaChevronCircleRight className="h-full w-full" />
                         </div>
                         <div className="h-55  shrink-0 w-50 bg-SidebarText p-2 rounded-3xl border dark:bg-bg-dark-big border-[#ddd] shadow-[0px_0px_10px_#ddd]">
@@ -246,7 +244,13 @@ const Home = () => {
                     </div>
                 </div>
                 <h1 className="px-5 py-3 text-3xl font-['Sevillana',cursive]">How Customer believe on us</h1>
-                <div className="flex dark:text-bg-dark-big p-2 [&::-webkit-scrollbar]:hidden md:px-8 overflow-x-auto gap-2 items-center justify-start">
+                <div ref={ref2} className="flex px-7 dark:text-bg-dark-big p-2 [&::-webkit-scrollbar]:hidden md:px-8 overflow-x-auto gap-2 items-center justify-start">
+                    <div onClick={() => handleLeftScroll(ref2)} className={`hidden lg:flex absolute  left-0 bg-bg-light  text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
+                        <FaChevronCircleLeft className="h-full w-full" />
+                    </div>
+                    <div onClick={() => handleRightScroll(ref2)} className={`hidden lg:flex absolute right-0 bg-bg-light text-bg-dark h-7 w-7 rounded-[50%] dark:bg-bg-dark-big dark:text-bg-light`}>
+                        <FaChevronCircleRight className="h-full w-full" />
+                    </div>
                     <div className="shrink-0 p-2 max-w-65 rounded-3xl bg-linear-to-r from-red-800 to-red-600">
                         <div className="p-2 bg-white rounded-3xl">
                             <img className="h-10 w-10 bg-gray-500 rounded-[50%]" src="/src/assets/spidyDp.jpg" alt="" />
