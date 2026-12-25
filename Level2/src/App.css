@@ -1,10 +1,14 @@
-@import 'tailwindcss';
-@import 'flowbite-react/plugin/tailwindcss';
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
 @source '../.flowbite-react/class-list.json';
 
-/* using theme as token variable  */
-@theme{
+@custom-variant dark (&:is(.dark *));
+
+@theme {
   --color-BgSidebar: #521908;
-  --color-SidebarText:#f7ebd3;
-  --color-SideBarTextBg:#210903;
+  --color-SidebarText: #f7ebd3;
+  --color-SideBarTextBg: #210903;
+  --color-bg-dark: #161616;
+  --color-bg-dark-big: #1d1d1d;
+  --color-bg-light: #ffffff;
 }

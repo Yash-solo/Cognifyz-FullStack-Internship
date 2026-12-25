@@ -1,7 +1,7 @@
 import ContactCard from "./ContactCard"
 const Contact = () => {
     return (
-        <div className="p-2 w-full bg-[linear-gradient(to_right,#FFFDF9,#F7EBE1)] overflow-y-auto h-screen flex flex-col gap-2 items-center justify-center">
+        <div className="p-2 w-full bg-bg-light dark:bg-bg-dark-big overflow-y-auto h-screen flex flex-col gap-2 items-center justify-center">
 
             <div className="flex flex-col gap-10 border-2 shadow-[0px_0px_10px_rgba(0,0,0,0.7)] border-[#ddd] lg:max-w-240 md:max-w-140 md:p-15 lg:flex-row p-3 rounded-2xl bg-[#4c0000]">
                 <div className="text-SidebarText flex flex-col gap-2 ">

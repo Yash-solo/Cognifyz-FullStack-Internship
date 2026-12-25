@@ -109,8 +109,8 @@ const Section2 = () => {
     })
     return (
         <>
-            <div className="p-3 h-screen w-full bg-[linear-gradient(to_right,#FFFDF9,#F7EBE1)] overflow-y-auto">
-                <h1 className="text-4xl text-[#343434] font-semibold font-['Sevillana',cursive] ">Menu</h1>
+            <div className="p-3 dark:bg-bg-dark-big dark:text-bg-light h-screen w-full bg-white overflow-y-auto">
+                <h1 className="text-4xl text-[#343434] dark:text-bg-light font-semibold font-['Sevillana',cursive] ">Menu</h1>
                 {/* Coffee related */}
 
                 <h1 className="text-2xl bg-BgSidebar text-SidebarText md:px-10 rounded-lg px-5 lg:px-10 mt-10 font-semibold font-['serif']">Coffee</h1>
