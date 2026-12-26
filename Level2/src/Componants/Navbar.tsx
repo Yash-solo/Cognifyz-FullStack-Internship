@@ -16,7 +16,7 @@ const Navbar = () => {
                     setNavOpen(!isNavOpen);
                 }} className="h-5 w-5 cursor-pointer hidden md:flex" color="white" />
                 <div className="brannd text-BgSidebar md:text-SidebarText">
-                    <h1 className="text-2xl flex dark:text-bg-light items-center font-semibold gap-1  font-['Sevillana',cursive]"><FiCoffee className="dark:text-bg-light" />{isNavOpen ? "Coffee Cape" : ""}</h1>
+                    <h1 className="text-2xl flex dark:text-bg-light items-center font-semibold gap-1  font-['Sevillana',cursive]"><FiCoffee title="Coffee cape" className="dark:text-bg-light" />{isNavOpen ? "Coffee Cape" : ""}</h1>
                 </div>
                 <div onClick={() => {
                     setNavOpen(!isNavOpen);
@@ -28,20 +28,20 @@ const Navbar = () => {
 
                 <ul className="md:flex hidden w-full   font-['Sevillana',cursive] text-2xl text-SidebarText flex-col text-md gap-2">
                     <Link to="/"><li className="p-2 cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg dark:bg-[#8f0c0c] hover:bg-[#af1d1d] w-full rounded-2xl">
-                        <FaHome className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        <FaHome title="Home" className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
                         {isNavOpen ? <span>Home</span> : <></>}
 
                     </li></Link>
                     <Link to="/Menu"><li className="p-2  cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg  dark:bg-[#8f0c0c] hover:bg-[#af1d1d] w-full rounded-2xl">
-                        <BsFillSignIntersectionFill className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        <BsFillSignIntersectionFill title="Menu" className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
                         {isNavOpen ? <span>Menu</span> : ""}
                     </li></Link>
                     <Link to="/Contact"><li className="p-2  cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg  dark:bg-[#8f0c0c] hover:bg-[#af1d1d] w-full rounded-2xl">
-                        < IoIosContact className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        < IoIosContact title="Contact" className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
                         {isNavOpen ? <span>Contact</span> : ""}
                     </li></Link>
                     <Link to="/Settings"><li className="p-2  cursor-pointer flex items-center justify-center transform transition-all duration-150 ease-in-out text-center bg-SideBarTextBg  dark:bg-[#8f0c0c] hover:bg-[#af1d1d] w-full rounded-2xl">
-                        <IoMdSettings className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
+                        <IoMdSettings title="Settings" className={`h-5 w-5 ${isNavOpen ? "mr-2" : ""}`} />
                         {isNavOpen ? <span>Settings</span> : ""}
                     </li></Link>
                 </ul>

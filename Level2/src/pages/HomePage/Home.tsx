@@ -3,7 +3,7 @@ import { AreaChart, Area, BarChart, Bar, LineChart, Line, XAxis, YAxis, Legend, 
 import { Button, Badge } from "flowbite-react";
 import { FaChevronCircleRight } from "react-icons/fa";
 import { FaChevronCircleLeft } from "react-icons/fa";
-
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { FiCoffee } from "react-icons/fi";
 import { useRef } from "react";
@@ -122,7 +122,7 @@ const Home = () => {
     const [count, setCount] = useState<number>(0);
     const ref = useRef<HTMLDivElement | null>(null);
     const ref2 = useRef<HTMLDivElement | null>(null);
-
+    const navigate = useNavigate();
     function scrollEvent(ref: React.RefObject<HTMLDivElement | null>, num: number) {
         if (ref.current) {
             ref.current.scrollBy({
@@ -287,16 +287,45 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
-                <footer className="p-2 py-10 mt-2 bg-SideBarTextBg text-SidebarText grid grid-cols-2">
+                <footer className="py-15 gap-10 text-bg-light px-10 lg:px-25 lg:flex items-center justify-around bg-SideBarTextBg">
                     <h1 className="text-3xl  font-['Sevillana',cursive] flex px-2 items-center">
                         < FiCoffee className="mr-1" />
                         Coffee Cape
                     </h1>
-                    <div className="flex flex-col gap-1">
-                        <a href="#">Contact</a>
-                        <a href="#">Home</a>
-                        <a href="#">Cafe Section2</a>
-                        <a href="#">Settings</a>
+                    <div className="grid  grid-cols-3 gap-10">
+                        <div className="flex flex-col gap-1">
+                            <a className="cursor-pointer" onClick={() => {
+                                navigate("/")
+                            }} >Home</a>
+
+                            <a className="cursor-pointer" onClick={() => {
+                                navigate("/Contact")
+                            }}>Contact</a>
+
+                            <a className="cursor-pointer" onClick={() => {
+                                navigate("/ReserveSeat")
+                            }} >Reserve Seat</a>
+
+                            <a className="cursor-pointer" onClick={() => {
+                                navigate("/Menu")
+                            }}>Menu</a>
+
+                            <a className="cursor-pointer" onClick={() => {
+                                navigate("/Settings");
+                            }}>Settings</a>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <h1>Facebook page</h1>
+                            <h1>instagram page</h1>
+                            <h1>whatsup group</h1>
+                            <h1>Telegram group</h1>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <h1>Amazon</h1>
+                            <h1>Linkdln</h1>
+                            <h1>Website2</h1>
+                            <h1>Tiktok</h1>
+                        </div>
                     </div>
                 </footer>
             </div>
